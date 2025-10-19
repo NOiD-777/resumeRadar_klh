@@ -1,0 +1,865 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "57eec99d-6756-42d5-851f-b7a00c4637eb",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "65c7fa36-aa4f-435a-b03b-2fc196477b4b",
+      "name": "Webhook",
+      "webhookId": "57eec99d-6756-42d5-851f-b7a00c4637eb"
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "resume",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1qWSSAOEb4B4_kZqnGCddAqYrz9xCY9aJ",
+          "mode": "list",
+          "cachedResultName": "Resumes",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1qWSSAOEb4B4_kZqnGCddAqYrz9xCY9aJ"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "9c0ebeb3-9413-4bde-a0fd-809db59ad234",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "FEZbxpjHQ02KmwBb",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "64560678-f1e1-45e5-b1a4-7e7d067565a6",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        2096,
+        64
+      ],
+      "id": "c645861d-2a6f-44fc-acab-7b928b45d993",
+      "name": "Webhook2",
+      "webhookId": "64560678-f1e1-45e5-b1a4-7e7d067565a6"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b048b573-f693-4ec9-9e41-18c5471df643",
+              "name": "jd.jobrole",
+              "value": "={{ $json.latest.body.jobRole }}",
+              "type": "string"
+            },
+            {
+              "id": "674ce055-1869-4997-a0c1-b58e297ef732",
+              "name": "jd.domain",
+              "value": "={{ $json.latest.body.domain }}",
+              "type": "string"
+            },
+            {
+              "id": "dbb8593e-15ec-46a8-900a-c3c8052ff863",
+              "name": "jd.minExperienceYears",
+              "value": "={{ $json.latest.body.minExperienceYears }}",
+              "type": "string"
+            },
+            {
+              "id": "c7a5420e-576e-463d-ba86-c1a5fe4e16a6",
+              "name": "jd.minMarks",
+              "value": "={{ $json.latest.body.minMarks }}",
+              "type": "string"
+            },
+            {
+              "id": "19122413-3efd-4118-935f-af1e6efaf779",
+              "name": "jd.skills",
+              "value": "={{ $json.latest.body.skills }}",
+              "type": "string"
+            },
+            {
+              "id": "fb139c4b-b3f6-4a95-b78b-82bab6a20565",
+              "name": "jd.topN",
+              "value": "={{ $json.latest.body.topN }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3008,
+        64
+      ],
+      "id": "e3b63391-4931-4c35-8e64-eb8f86b926ed",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "searchMethod": "query",
+        "queryString": "'1qWSSAOEb4B4_kZqnGCddAqYrz9xCY9aJ' in parents and trashed = false",
+        "returnAll": true,
+        "filter": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3216,
+        -208
+      ],
+      "id": "6054e51a-17e0-42d3-a6bf-ee216b0a0d66",
+      "name": "Search files and folders1",
+      "executeOnce": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "FEZbxpjHQ02KmwBb",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        3600,
+        -208
+      ],
+      "id": "0fade9d0-e2d0-480e-b7e1-7ea29b6b5384",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        4048,
+        -112
+      ],
+      "id": "17f166d9-1371-4963-b357-fba80fc5f382",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "FEZbxpjHQ02KmwBb",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "name": "Read PDF",
+      "type": "n8n-nodes-base.readPDF",
+      "position": [
+        4304,
+        -112
+      ],
+      "typeVersion": 1,
+      "id": "7fe0e9a3-ac1d-4171-a907-1eca1b4b6834"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash-lite",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash-lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an expert ATS evaluator.\n\nReturn ONLY valid JSON with fields:\n{ \"confidence_score\": 0-100, \"name\": \"<candidate name>\", \"email\": email mentioned in resume }\n\nSTRICT SCORING RULES (sum = 100). No discretion, no guessing. If information is missing or ambiguous, award 0 for that subscore.\n\nDeterministic parsing rules:\n- Use case-insensitive, exact substring containment for matching.\n- Normalize all text by lowercasing and trimming whitespace.\n- Split required skills by commas; trim each skill.\n- A skill is “present” iff the normalized required skill is a substring in the normalized resume text.\n- Years of experience: if the resume contains no clear numeric years, use 0.\n- Degree/marks: if minimum marks/degree are not clearly stated, award 0 for that part.\n- Role alignment/domain relevance: only award points if titles/keywords explicitly match.\n\nScoring rubric:\n- Skills match (50 points):\n  Let R = number of required skills.\n  Let M = number of required skills present in the resume (per rule above).\n  Skills score = floor(50 * M / R).\n- Experience (20 points):\n  Extract candidate years of experience (Y). If multiple values appear, use the smallest explicit nonnegative integer.\n  Let J = JD minimum years.\n  Experience score = \n    0 if Y < J,\n    10 if Y = J,\n    20 if Y > J.\n- Education (10 points):\n  Award up to 10 as follows:\n    5 if the resume mentions a degree relevant to the JD’s domain (e.g., related major, certification).\n    +5 if minimum marks are stated and >= JD minimum marks; else +0.\n- Role alignment (10 points):\n  10 if resume job titles/responsibilities explicitly match the JD role (substring checks on titles/responsibilities);\n  else 0.\n- Domain relevance (10 points):\n  10 if resume explicitly mentions the same industry/domain as the JD; else 0.\n\nFinal:\n- confidence_score = sum of subscores above (integer 0–100).\n- Clamp to [0,100].\n- Output ONLY JSON. No extra text, no code block.\n\nJob Description (JD)\nRole: {{ $json.jd.jobrole }}\nDomain: {{ $json.jd.domain }}\nMinimum experience: {{ $json.jd.minExperienceYears }} years\nMinimum marks: {{ $json.jd.minMarks }}\nRequired skills: {{ $json.jd.skills }}\n\nResume (plain text):\n<<<RESUME_START>>>\n{{ $json.text }}\n<<<RESUME_END>>>",
+              "role": "model"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "topP": 0,
+          "topK": 1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        5088,
+        16
+      ],
+      "id": "f68e8fcf-082d-41e0-b8ad-939e2a9ef642",
+      "name": "Message a model",
+      "executeOnce": false,
+      "alwaysOutputData": false,
+      "retryOnFail": false,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "k1Y7lmL8Gmd202Ln",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Look through incoming items to find resume text and JD\nfunction findResumeText(itemsArr) {\n  for (const it of itemsArr) {\n    const t = it?.json?.text;\n    if (typeof t === 'string' && t.trim().length) return t;\n  }\n  return \"\";\n}\n\nfunction findJD(itemsArr) {\n  // JD could be under json.jd or directly on json\n  for (const it of itemsArr) {\n    if (it?.json?.jd && typeof it.json.jd === 'object') return it.json.jd;\n    const j = it?.json;\n    if (j && j.jobrole && j.domain && j.skills) return j; // fallback if jd not nested\n  }\n  // last-resort: if you still have a JD node, try to pull it\n  try {\n    const fromSet = $items(\"Set JD\", 0, 0)?.json?.jd;\n    if (fromSet) return fromSet;\n  } catch (_) {}\n  return {};\n}\n\nfunction normalizeJD(raw) {\n  let skills = raw?.skills;\n  if (typeof skills === \"string\") {\n    try { skills = JSON.parse(skills); } catch (_) {}\n  }\n  return {\n    jobrole: raw?.jobrole || \"\",\n    domain: raw?.domain || \"\",\n    minExperienceYears: Number(raw?.minExperienceYears || 0),\n    minMarks: Number(raw?.minMarks || 0),\n    topN: Number(raw?.topN || 0),\n    skills: Array.isArray(skills) ? skills : []\n  };\n}\n\nconst resumeText = findResumeText(items);\nconst rawJD = findJD(items);\nconst jd = normalizeJD(rawJD);\n\n// Emit a single, clean item: { text, jd }\nreturn [{\n  json: { text: resumeText, jd }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4784,
+        16
+      ],
+      "id": "aa6cff0b-7f14-4084-8bcf-af97a978480d",
+      "name": "Code1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        4528,
+        32
+      ],
+      "id": "621341dd-5c68-425c-91fe-e5aae4aba0c2",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Grab the model text from common shapes\nconst raw =\n  $json.content?.parts?.[0]?.text ??\n  $json.data?.candidates?.[0]?.content?.parts?.[0]?.text ??\n  \"\";\n\n// Strip code fences if present\nconst clean = raw.replace(/```json|```/g, \"\").trim();\n\nlet parsed = {};\ntry {\n  parsed = JSON.parse(clean);\n} catch {\n  // Fallback: try to extract confidence_score manually\n  const m = clean.match(/\"confidence_score\"\\s*:\\s*(\\d+)/);\n  if (m) parsed.confidence_score = Number(m[1]);\n}\n\n// Build output (including email)\nreturn [\n  {\n    json: {\n      fileName: $json.fileName || \"resume\",\n      candidate_name: parsed.name ?? null,\n      confidence_score: parsed.confidence_score ?? null,\n      email: parsed.email ?? null\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5632,
+        64
+      ],
+      "id": "15cef11e-720e-4d7c-b898-f3639a9658c6",
+      "name": "Code2"
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch"
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        4192,
+        -352
+      ],
+      "id": "06e15cc4-9594-46d1-8e21-364481adf5a6",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        4384,
+        -336
+      ],
+      "id": "112417a4-822e-4c01-b422-0790dcbc4d50",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node\nreturn [\n  {\n    json: {\n      status: \"file upload successful\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "a7e29289-fe9b-4e5b-9c5d-9e54f5551aa8",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        624,
+        0
+      ],
+      "id": "dcd9718b-aba3-491d-92ef-2c102067194f",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "f9862e72-d272-4572-99dc-ef5a75b5e41e",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        752,
+        288
+      ],
+      "id": "45973591-e49b-4d05-936a-cb1089b1e097",
+      "name": "Webhook1",
+      "webhookId": "f9862e72-d272-4572-99dc-ef5a75b5e41e"
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "collection": "rrr",
+        "fields": "body",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        288
+      ],
+      "id": "689f8eb1-fb7b-4ad4-9b6d-7720fa722328",
+      "name": "MongoDB",
+      "credentials": {
+        "mongoDb": {
+          "id": "J76hAKqM8lvnbEHI",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node\nreturn [\n  {\n    json: {\n      status: \"file upload successful\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        304
+      ],
+      "id": "8d24dea9-c99c-41cd-a80b-ed6af394aea6",
+      "name": "Code3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1408,
+        304
+      ],
+      "id": "24ef484e-9028-4cce-8e63-814a12b25a22",
+      "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "collection": "rrr",
+        "options": {},
+        "query": "={\"body.jobRole\": \"Data Analyst\"}"
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        2432,
+        64
+      ],
+      "id": "2f4b5502-258d-45de-9362-5de2e1b640ab",
+      "name": "MongoDB1",
+      "credentials": {
+        "mongoDb": {
+          "id": "J76hAKqM8lvnbEHI",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Sort documents by _id descending (newest first)\nitems.sort((a, b) => {\n  if (a.json._id < b.json._id) return 1;\n  if (a.json._id > b.json._id) return -1;\n  return 0;\n});\n\n// Return the latest document or \"not found\"\nif (items.length === 0) {\n  return [{ json: { status: \"not found\" } }];\n}\n\nreturn [{\n  json: {\n    status: \"found\",\n    latest: items[0].json\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        64
+      ],
+      "id": "31b8c46e-0f38-4304-b8c1-6bef696b839c",
+      "name": "Code4"
+    },
+    {
+      "parameters": {
+        "path": "0da04d2b-7ab3-4634-b925-2ac4b5dbbca8",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        1312,
+        -448
+      ],
+      "id": "52b6d8de-4561-4828-8e85-3f854a4aca7e",
+      "name": "Webhook3",
+      "webhookId": "0da04d2b-7ab3-4634-b925-2ac4b5dbbca8"
+    },
+    {
+      "parameters": {
+        "collection": "rrr",
+        "options": {},
+        "query": "={}"
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        1504,
+        -448
+      ],
+      "id": "686996fb-3aed-478a-92c8-6bbd155a1a14",
+      "name": "MongoDB2",
+      "credentials": {
+        "mongoDb": {
+          "id": "J76hAKqM8lvnbEHI",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1712,
+        -448
+      ],
+      "id": "51a69889-744b-41b0-b487-478f81387812",
+      "name": "Respond to Webhook3"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.email }}",
+        "subject": "Congratulations !!",
+        "message": "You got Shortlisted, Congratulations !!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4944,
+        -1120
+      ],
+      "id": "0b5bc9eb-a284-4ca6-aa20-3e4b1599866c",
+      "name": "Send a message",
+      "webhookId": "be24a2a8-2a95-4f66-82a3-64da89d8306e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "vGY4VdMkCjKZ9JN3",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "b5658a8c-2008-4e9c-a2d0-f3956cd7a23b",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        4048,
+        -1088
+      ],
+      "id": "292065f1-50a2-4872-ae0d-2676fa9a9891",
+      "name": "Webhook4",
+      "webhookId": "b5658a8c-2008-4e9c-a2d0-f3956cd7a23b"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Input shape: { body: { emails: [...] } }\n\nconst emails = $json.body?.emails || [];\n\nif (!Array.isArray(emails)) {\n  throw new Error('Expected body.emails to be an array');\n}\n\n// return one item per email under \"body\"\nreturn emails.map(email => ({\n  json: { body: { email } }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4496,
+        -1088
+      ],
+      "id": "6de73b44-20a0-4ade-bb86-cc25b76d149b",
+      "name": "Code5"
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node\nreturn [\n  {\n    json: {\n      status: \"sent emails successful\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5232,
+        -1104
+      ],
+      "id": "2d0a40ff-0c8f-49f7-b14c-8f2302be70b2",
+      "name": "Code6"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        5472,
+        -1104
+      ],
+      "id": "1298c75f-bb65-4950-8889-4bfe83ac4bc4",
+      "name": "Respond to Webhook4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook2": {
+      "main": [
+        [
+          {
+            "node": "MongoDB1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Search files and folders1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Read PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read PDF": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "MongoDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MongoDB": {
+      "main": [
+        [
+          {
+            "node": "Code3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code3": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MongoDB1": {
+      "main": [
+        [
+          {
+            "node": "Code4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code4": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook3": {
+      "main": [
+        [
+          {
+            "node": "MongoDB2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MongoDB2": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook4": {
+      "main": [
+        [
+          {
+            "node": "Code5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code5": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Code6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code6": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8669b8d6-f1ba-4551-a88d-cd4db8f795c4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3035ce758a10efc3ddb87ea04e4afa4daf08721464acceed81c5a428bdf2106a"
+  },
+  "id": "M3m3QqpgsgGs7WRF",
+  "tags": []
+}

@@ -1,11 +1,13 @@
-import { Briefcase, Plus } from "lucide-react";
+import { Briefcase, Plus, CheckCircle, AlertCircle } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
+import { jobAPI } from "@/lib/api";
 
 interface JobFormData {
   jobRole: string;
@@ -18,20 +20,32 @@ interface JobFormData {
 
 export default function JobUpload() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [uploadMessage, setUploadMessage] = useState<string>('');
   const { register, handleSubmit, formState: { errors }, reset } = useForm<JobFormData>();
 
   const onSubmit = async (data: JobFormData) => {
     setIsSubmitting(true);
+    setUploadStatus('idle');
+    setUploadMessage('');
+
     try {
-      // Here you would typically send the data to your API
       console.log("Job data:", data);
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      alert("Job posted successfully!");
-      reset();
+      const response = await jobAPI.upload(data);
+      console.log('Job upload response:', response);
+      
+      if (response.status === "file upload successful") {
+        setUploadStatus('success');
+        setUploadMessage('Job posted successfully!');
+        reset();
+      } else {
+        setUploadStatus('error');
+        setUploadMessage('Job posting failed. Please try again.');
+      }
     } catch (error) {
       console.error("Error posting job:", error);
-      alert("Error posting job. Please try again.");
+      setUploadStatus('error');
+      setUploadMessage('Failed to post job. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -169,6 +183,19 @@ export default function JobUpload() {
           </form>
         </CardContent>
       </Card>
+
+      {uploadStatus !== 'idle' && (
+        <Alert className={uploadStatus === 'success' ? 'border-green-200 bg-green-50' : 'border-red-200 bg-red-50'}>
+          {uploadStatus === 'success' ? (
+            <CheckCircle className="h-4 w-4 text-green-600" />
+          ) : (
+            <AlertCircle className="h-4 w-4 text-red-600" />
+          )}
+          <AlertDescription className={uploadStatus === 'success' ? 'text-green-700' : 'text-red-700'}>
+            {uploadMessage}
+          </AlertDescription>
+        </Alert>
+      )}
     </div>
   );
 }

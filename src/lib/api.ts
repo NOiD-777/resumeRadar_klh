@@ -52,4 +52,82 @@ export const promptsAPI = {
   },
 };
 
+// Resume upload API
+export const resumeAPI = {
+  upload: async (file: File): Promise<any> => {
+    const formData = new FormData();
+    formData.append('resume', file);
+    
+    const response = await axios.post(
+      'http://localhost:5678/webhook/57eec99d-6756-42d5-851f-b7a00c4637eb',
+      formData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      }
+    );
+    return response.data;
+  },
+};
+
+// Job upload API
+export const jobAPI = {
+  upload: async (jobData: {
+    jobRole: string;
+    domain: string;
+    minExperienceYears: number;
+    minMarks: number;
+    skills: string[];
+    topN: number;
+  }): Promise<any> => {
+    const response = await axios.post(
+      'http://localhost:5678/webhook/f9862e72-d272-4572-99dc-ef5a75b5e41e',
+      jobData,
+      {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }
+    );
+    return response.data;
+  },
+};
+
+// Matching API
+export const matchingAPI = {
+  getAvailablePositions: async (): Promise<any> => {
+    const response = await axios.get(
+      'http://localhost:5678/webhook/0da04d2b-7ab3-4634-b925-2ac4b5dbbca8'
+    );
+    return response.data;
+  },
+  
+  startMatching: async (jobRole: string): Promise<any> => {
+    const response = await axios.post(
+      'http://localhost:5678/webhook/64560678-f1e1-45e5-b1a4-7e7d067565a6',
+      { "body.jobRole": jobRole },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }
+    );
+    return response.data;
+  },
+
+  sendCandidateEmails: async (emails: string[]): Promise<any> => {
+    const response = await axios.post(
+      'http://localhost:5678/webhook/b5658a8c-2008-4e9c-a2d0-f3956cd7a23b',
+      { emails },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }
+    );
+    return response.data;
+  },
+};
+
 export default api;
